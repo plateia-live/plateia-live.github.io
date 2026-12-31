@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte o seu boneco</title>
+<meta name="description" content="Monte o boneco que senta na plateia da live quando você fala no chat.">
+<meta property="og:title" content="Monte o seu boneco">
+<meta property="og:description" content="Ele senta na plateia da live quando você fala no chat.">
+<style>html{background:#1a1033;color:#f6f1ff;font:18px system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:20px;box-sizing:border-box}</style>
+</head>
+<body>
+<p id="m">Abrindo o seu boneco…</p>
+<script>
+// A página de verdade fica no projeto do painel; assim toda atualização aparece aqui sozinha.
+const B = 'https://zael20.github.io/painel-memes/';
+fetch(B + 'avatar.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject()).then(h => {
+  document.open(); document.write(h.replace('<head>', '<head><base href="' + B + '">')); document.close();
+}).catch(() => { document.getElementById('m').textContent = 'Não consegui abrir agora. Confira a internet e recarregue a página.'; });
+</script>
+</body>
+</html>
